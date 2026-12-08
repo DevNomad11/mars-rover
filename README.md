@@ -62,5 +62,8 @@ GitHub Pages는 `gh-pages` 브랜치의 빌드 결과를 보여준다. `main`에
 
 ```bash
 npm run build
-cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A && git commit -qm deploy   && git push -f https://github.com/DevNomad11/mars-rover.git gh-pages && rm -rf .git
+email=$(git config user.email)   # 저장소에 설정한 주소를 배포 커밋에도 쓴다
+cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A
+git -c user.email="$email" commit -qm deploy
+git push -f https://github.com/DevNomad11/mars-rover.git gh-pages && rm -rf .git && cd ..
 ```
