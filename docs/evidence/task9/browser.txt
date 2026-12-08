@@ -1,0 +1,36 @@
+task9 (F09) e2e - 2026-12-07, dev server http://localhost:5180 (--bypass-lock), playwright MCP
+viewport 1280x720 (window.innerWidth 1280, innerHeight 720)
+Intermediate frames: CDP screencast at 1280x720; times are ms after the first HUD change.
+
+[task9 browser steps]
+1 PASS  Enter on title -> rover already at (0,0) at +100ms and +1100ms (01-enter-100ms.png, 01-start.png)
+2 PASS  WWWW: HUD 0,1/98 0ms, 0,2/96 309ms, 0,3/94 687ms, 0,4/92 1032ms. Rover glides with intermediate frames
+        (yellow marker y 495>483>468>457>450, ...>333), shadow follows (02-glide-sequence.png, 02-moving.png, 02-end.png)
+3 PASS  DDDD clockwise N>E>S>W>N, AAAA counter-clockwise N>W>S>E>N, intermediate angles, never 270 deg; ends north,
+        fuel 96 then 92 (03-turn-D.png, 03-turn-A.png, 03-turning.png)
+4 PASS  AW: turns west, W fails, rover position unchanged in every later frame; "2번째 명령 W 실패: 지도 밖",
+        0,0 west fuel 99 (04-aw.png)
+5 PASS  WWDWW: input disabled 0..1357ms; end 2,2 east fuel 91, gauge 11, shadow in (2,2) (05-arrived.png)
+6 PASS  reduced motion + WWD: only 4 distinct rover positions (no intermediate), 3 captures over 3.5s byte-identical;
+        bobbing resumes after the setting is cleared (06-reduced-a.png, 06-reduced-b.png)
+7 PASS  no console errors or warnings in normal runs
+
+[regression, core steps]
+F01  PASS title text/focus, Enter/Space/click start, input focus, HUD 0/5 12 blocks 100 0,0 north, no scroll,
+          D x98 filled, only command/run/restart controls, fonts blocked fallback
+F02  PASS grid, labels, 3x3 revealed, rover + rock (2,1) only
+F03  PASS D, A+Enter, DD, DDDD, DA, "d D", D x20 (disabled, 6.5s, fuel 80, 10 blocks), DDX, B L R S, X then D,
+          empty/space input
+F04  PASS W, WW, "ww d", WWD order, WDWWD rock failure, D clears error, WDDW
+F05  PASS WWWW, F, F again, F at start, WFW, 2/5 (3,8) fuel 71, full route 5/5 (6,2) west fuel 32
+F08  PASS sample visible in 4 directions and removed by F (r-sample-4dir.png), 1920x1080 resize, reduced-motion title
+          still, only localhost + fonts.googleapis.com / fonts.gstatic.com requests, fonts blocked fallback
+
+[console]
+info: React DevTools notice, debug: [vite] connecting/connected.
+error x2: ERR_FAILED for fonts.googleapis.com, only during the intentional font-block step (excluded).
+warnings: 0, page errors: 0
+
+[tooling note]
+On the first attempt the MCP server lost its browser context ("Browser is already in use"). The Chrome it had
+launched for this run (connected only to port 5180) was stopped and the run restarted.

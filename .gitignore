@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.playwright-mcp/
+# 이 PC의 경로가 들어 있는 명령 출력
+docs/evidence/**/test*.txt
+docs/evidence/**/ls.txt
+# 밖에서 받은 skill
+.claude/skills/
+.claude/settings.local.json

@@ -1,0 +1,15 @@
+task5 브라우저 확인 (2026-12-07, http://localhost:5180, viewport 1280x720: innerWidth 1280 / innerHeight 720)
+
+1 PASS  WWWW -> 0,4 북 92 0/5. rover와 샘플이 함께 보임 (01-on-sample.png, 01-close-{north,east,south,west}.png)
+2 PASS  F -> 0,4 북 89 1/5, 게이지 11칸, 샘플 사라짐 (02-collected.png, 02-close-collected.png)
+3 PASS  F -> "1번째 명령 F 실패: 샘플 없음", 89 1/5 (03-empty-f.png). 이어서 W -> 0,5 87, 0,4에 샘플 없음 (03-after-leave.png)
+4 PASS  F -> "1번째 명령 F 실패: 샘플 없음", 0,0 100 0/5
+5 PASS  wfw -> "2번째 명령 F 실패: 샘플 없음", 0,1 북 98, 3번째 W 미실행 (05-wfw.png)
+6 PASS  -> 3,8 동 71 2/5 (06-two.png)
+7 PASS  -> 6,2 서 32 5/5, 5개 자리에 샘플 없음 (07-all-collected.png)
+8 PASS  조작 요소: 명령열 입력창, 실행!, 다시 시작. fuel을 늘리는 조작 없음
+9 PASS  콘솔 오류/경고 없음 (React DevTools 안내 info만)
+
+회귀: task1~4 브라우저 단계 통과 (r-*.png). 글꼴 차단 단계의 fonts.googleapis.com net::ERR_FAILED 1건은 의도한 차단이라 제외.
+task4 4단계 관찰 순서: 0,0 북 100 -> 0,1 북 98 -> 0,2 북 96 -> 0,2 동 95
+task3 4단계 관찰 순서: 북 100 -> 동 99 -> 남 98 -> 서 97 -> 북 96 (약 320ms 간격)

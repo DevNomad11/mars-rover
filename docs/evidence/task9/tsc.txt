@@ -1,0 +1,3 @@
+$ npx tsc
+
+exit code: 0

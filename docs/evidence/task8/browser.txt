@@ -1,0 +1,22 @@
+task8 브라우저 확인 (e2e_tester, 2026-12-07, http://localhost:5180 dev, viewport 1280x720, window.innerWidth=1280 확인)
+
+1 통과  타이틀 요소 확인, 스크롤 없음, 입력창/HUD 없음 (01-title.png)
+2 통과  Enter 전 "게임 시작" 흰 포커스 외곽선, Enter 후 입력창 포커스
+3 통과  패널 없이 지형 위 격자, 겹침/스크롤 없음 (03-game.png)
+4 통과  반투명 둥근 패널, 알약 버튼, 연료 12칸과 100
+5 통과  10x10 격자, 번호 0~9, 북 표시, 3x3만 공개
+6 통과  rover와 바위 (2,1)만, 바퀴 없이 떠 있고 그림자 (0,0)
+7 통과  동/남/서 앞 표시가 HUD 방향과 일치
+8 통과  (0,4), 샘플과 rover 분리 (08-on-sample.png)
+9 통과  네 방향 모두 샘플 보임
+10 통과 1/5, 샘플 사라짐, rover 남음
+11 통과 "2번째 명령 W 실패: 지도 밖", 오류 x 1026~1256, 지도와 겹치지 않음 (11-error.png)
+12 통과 D 98개 입력, scroll 1280x720 (붙여넣기 대신 fill 사용)
+13 통과 1920x1080에서 UI/지도가 (320,180) 평행 이동, 크기 동일, canvas 1개. 되돌려도 같음 (13-wide-*.png)
+14 통과 약 0.85초 간격 캡처의 차이 영역이 rover와 그림자 범위뿐 (타이틀, 게임, D 실행 후)
+15 통과 reduce에서 타이틀 2장, 게임 3장 픽셀 차이 0 (15-reduced-*.png)
+16 통과 요청 host: localhost:5180, fonts.googleapis.com, fonts.gstatic.com. 이미지/모델 파일 없음
+17 통과 오류/경고 없음 (info: React DevTools 안내, debug: vite 연결만)
+18 통과 글꼴 차단 시 대체 글꼴, 스크롤 없음 (18-fallback-*.png). 콘솔 오류 1건은 차단한 요청 (net::ERR_FAILED)
+
+회귀 (task1~5 핵심 단계, 판정 범위 적용): 전부 통과

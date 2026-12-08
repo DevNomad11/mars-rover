@@ -1,0 +1,37 @@
+e2e_tester - task2 (F02) 브라우저 확인, 2026-12-07
+서버: npm run dev -- --port 5180 --strictPort / viewport 1280x720 / Playwright MCP
+
+[F02 task2]
+1  PASS  "게임 시작" 후 10 x 10 격자선이 전부 보임 (01-start.png)
+2  PASS  "▲ 북", 남쪽 x 번호 0~9, 서쪽 y 번호 0~9가 잘리지 않고 읽힘
+3  PASS  픽셀 샘플: x,y 0~2만 #E0703A/#C95A2C 체크무늬((0,0)=#E0703A), 나머지 #2F2268, 지도 둘레 #2B1A5E
+4  PASS  rover와 바위 (2,1)만 보임. 지도 영역의 청록 계열 픽셀 0개
+5  PASS  흰 차체 + 노란 앞 표시, 연보라 십이면체, 짙은 남색 격자선, 노란 번호와 북쪽 표시, 바퀴 (02-rover-close.png)
+6  PASS  번호로 읽은 칸 0,0 = HUD 0,0, 앞 표시가 위(북) = HUD "북 ▲"
+7  PASS  미공개 91칸 내부 17836개 점이 모두 #2F2268 (다른 색 0개)
+8  PASS  새로고침 후 "게임 시작": 지도 영역 스크린샷이 이전과 바이트 단위로 같음, HUD 동일
+9  PASS  scrollWidth/Height 1280x720. canvas x=270~1010, 조작 안내 x=48~156 (겹침 없음)
+10 PASS  앱의 콘솔 오류/경고 없음
+
+[F01 task1 회귀, "빈 3D 자리" 항목 제외]
+1  PASS  타이틀 요소 모두 표시, input/canvas 0개, 스크롤 없음, 1.5초 간격 화면 동일 (f01-01-title.png)
+2  PASS  "게임 시작"에 포커스 표시, Enter로 게임 화면
+3  PASS  클릭 없이 입력한 WW가 입력창에 써짐 (f01-03-typed-ww.png)
+4  PASS  HUD 4칸, 지도, 왼쪽 조작 안내, 입력창/"실행!"/"다시 시작", 스크롤 없음
+5  PASS  computed style의 색, 글꼴, 각진 테두리 확인. 두 웹 글꼴 로드됨
+6  PASS  0/5, 블록 12개와 100, 0,0, 북 ▲
+7  PASS  W 전진 2, A 좌회전 1, D 우회전 1, F 채집 3
+8  PASS  D 98개(keyboard.insertText), 스크롤 없음 (f01-08-long-input.png)
+9  PASS  새로고침 직후 타이틀, 클릭 후 시작 값
+10 PASS  새로고침 후 Space로 게임 화면
+11 PASS  조작 요소는 입력창, "실행!", "다시 시작"뿐
+12 PASS  콘솔 오류/경고 없음
+13 PASS  Playwright 요청 차단: 로드된 웹 글꼴 0개, 대체 글꼴로 표시, 스크롤 없음 (f01-13-fallback-*.png)
+
+[추가] 동작이 아직 없는 "실행!", Enter(WWX), "다시 시작": HUD/지도 변화 없음, canvas 1개, 오류 없음
+
+[콘솔 메시지]
+- DEBUG [vite] connecting... / connected.
+- INFO Download the React DevTools ...
+- WARNING Canvas2D getImageData willReadFrequently: 검사 스크립트가 낸 것 (앱 아님)
+- ERROR Failed to load resource net::ERR_FAILED (fonts.googleapis.com): 13단계의 의도한 차단

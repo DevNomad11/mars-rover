@@ -1,0 +1,32 @@
+task1 (F01) 브라우저 확인  2026-12-07
+viewport 1280x720, playwright MCP, http://localhost:5180
+서버: npm run dev -- --port 5180 --strictPort --bypass-lock
+  (--bypass-lock 없이는 Vite가 "Found another Vite dev process for this project at http://localhost:5174/ (PID 18624)"로 시작을 거부함. 5180 포트는 비어 있었음)
+passing 상태의 이전 task: 없음 (task2~7은 not_started)
+
+[1] PASS  타이틀: 배경 rgb(28,16,64), 노란 "MARS ROVER"(분홍 8px 그림자), 설명, 분홍 "게임 시작", 별 34개, 지면과 장식.
+          입력창/HUD 없음. scroll 1280x720. 2초 간격 비교에서 위치와 픽셀 동일, getAnimations() 0. (01-title.png)
+[2] PASS  누르기 전 activeElement="게임 시작", 노란 4px 포커스 테두리. Enter 후 게임 화면.
+          (첫 시도는 브라우저가 about:blank로 재시작되어 판정하지 않고, 페이지를 다시 열어 수행)
+[3] PASS  클릭 없이 WW 입력 -> 입력창 값 "WW", 포커스는 명령열
+[4] PASS  HUD 4칸(y 20~98), 빈 지도 영역 270,122 740x462, 왼쪽 조작 안내, 아래 입력창/"실행!"/"다시 시작". 스크롤 없음 (04-game.png)
+[5] PASS  색이 spec 7.1과 일치, Press Start 2P(영문/숫자/키/입력)와 Do Hyeon(한글) 로드 확인, 모서리 0px, 흰 테두리, 입력창 border rgb(77,243,227)
+          참고: 입력창에 포커스가 있으면 브라우저 기본 포커스 링(흰색/어두운 선)이 청록 테두리에 겹쳐 청록이 가늘게 보임
+[6] PASS  샘플 0/5, 노란 블록 12/12, 100, 위치 0,0, 방향 "북 ▲"
+[7] PASS  W 전진 연료 2 / A 좌회전 연료 1 / D 우회전 연료 1 / F 채집 연료 3 (지도 왼쪽)
+[8] PASS  "D"*98 | Set-Clipboard 후 Ctrl+V -> 값 길이 98(모두 D). scroll 1280x720, 모든 요소 위치 변화 없음. 입력창 내부만 가로 스크롤 (08-long-input.png)
+[9] PASS  새로고침 직후 타이틀(포커스 "게임 시작"). 클릭 후 0/5, 100(12칸), 0,0, 북 ▲, 입력창 비어 있고 포커스
+[10] PASS 새로고침 후 Space -> 게임 화면. 입력창 값 ""(공백이 들어가지 않음), 포커스 명령열
+[11] PASS 조작 요소는 명령열 input, "실행!", "다시 시작" 3개뿐. fuel을 늘리는 요소 없음
+          추가 확인: "WWXF" 입력 후 Enter, "실행!", "다시 시작" -> 상태와 입력값 변화 없음 (F03/F06 범위, 버튼만 배치)
+[12] PASS 오류 0, 경고 0
+[13] PASS fonts.googleapis.com / fonts.gstatic.com 차단(page.route abort). 로드된 웹폰트 0. 두 화면 모두 대체 글꼴로 읽힘,
+          요소 밖으로 넘치는 글자 없음, scroll 1280x720, 게임 시작과 입력 동작. 해제 후 웹폰트 다시 로드됨
+          (13-fallback-title.png, 13-fallback-game.png)
+          참고: 대체 monospace 제목은 획이 가늘어 8px 분홍 그림자가 글자가 이중으로 보임(읽기는 가능)
+
+콘솔 메시지
+- 1~12단계: [debug] [vite] connecting... / connected., [info] Download the React DevTools ... (오류 0, 경고 0)
+- 13단계: [error] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector (차단한 글꼴 CSS 요청, 판정 제외)
+
+판정: PASS

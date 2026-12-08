@@ -1,0 +1,32 @@
+task6 (F06) 브라우저 확인 - e2e_tester, 2026-12-07
+서버: npm run dev -- --port 5180 --strictPort --bypass-lock (5174의 기존 서버 lock 때문)
+viewport: window.innerWidth x innerHeight = 1280 x 720
+
+[task 6]
+1 PASS  WWWWF -> F(오류 "1번째 명령 F 실패: 샘플 없음") -> WW 써 두고 다시 시작: 게임 화면, 0,0 북 100(12칸) 0/5, 오류 없음, 빈 입력창, 포커스. 1.5초 뒤 그대로 (01-before, 01-after)
+2 PASS  3 x 3만 밝고 (0,4)는 먼지. "동작 줄이기"에서 시작 화면과 초기화 후 화면의 PNG가 동일
+3 PASS  WWWW: 0,4 / 92 / 0/5, 샘플 재등장 (03-sample-restored)
+4 PASS  D x40, 2초 뒤(실행 중 fuel 93) 다시 시작: 즉시 시작 상태, 포커스, 2.2초 뒤 그대로 (04-reset-while-running)
+5 PASS  D x40 -> 다시 시작 -> 바로 WW: 2초, 4초 뒤 모두 0,2 북 96
+6 PASS  명령 없이 다시 시작: 시작 상태, 포커스
+7 PASS  W -> Tab(실행! -> 다시 시작) -> Enter: 시작 상태, 포커스. Space도 같음 (07-tab-focus, 07-after-enter)
+8 PASS  W 전진 2, A 좌회전 1, D 우회전 1, F 채집 3 표시
+9 PASS  WWWWWW 이동 중 다시 시작: 다음 프레임부터 노란 표시가 시작 위치 (383,498), 중간 위치 없음. 회전 중도 같음 (09-frames-move, 09-frames-turn)
+10 PASS 콘솔 오류/경고 없음 (글꼴 차단 확인 때의 1건 제외)
+추가 PASS 5/5 채집 후 다시 시작(0/5, 재채집 가능), 입력 거부 상태에서 다시 시작(입력창, 오류 비움), 실행/다시 시작 연타 6회 뒤 WW = 0,2 96, canvas 1개
+
+[회귀 핵심 단계]
+F01 PASS 타이틀(입력창 없음, 게임 시작 포커스, 스크롤 없음), Space/Enter 진입, 바로 타이핑, D 98개, 새로고침 -> 타이틀, 조작 요소 3개
+F02 PASS 격자, 번호, 북쪽 표시, 3 x 3 공개, 바위 (2,1)만
+F03 PASS 1~4, 5, 6, 7(비활성 약 5.8초, 80, 10칸), 8~11
+F04 PASS 1~10 (4단계 순서 0,1북98 > 0,2북96 > 0,2동95)
+F05 PASS 1~8 (7단계 6,2 서 32 5/5)
+F08 PASS 7, 9(네 방향 샘플), 13(1920x1080), 14(rover만 변화), 15(동일 캡처), 16(요청은 localhost, Google Fonts뿐), 18(대체 글꼴)
+F09 PASS 1(비행 없이 시작), 2~4(중간 위치, D 시계, A 반시계, 실패 W 정지), 5(비활성 약 1.5초, 2,2 동 91), 6(동작 줄이기: 렌더 3번, 중간 모습 없음)
+
+[콘솔]
+Failed to load resource: net::ERR_FAILED (fonts.googleapis.com) 1건 - F08 18단계의 의도한 차단. 판정 제외.
+그 밖의 오류, 경고 없음.
+
+[참고]
+긴 브라우저 호출 중 "Target page, context or browser has been closed"가 3번 발생했다. 콘솔에 오류나 crash 기록은 없었고 원인은 확인하지 못했다. 해당 단계는 다시 실행해 통과했다.
