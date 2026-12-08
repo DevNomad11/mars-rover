@@ -3,7 +3,7 @@
 기준: 2026-12-08, 사용자 요청("남은 minor 문제들도 정리해줘")으로 새 task 없이 main session이 minor를 정리한 뒤 작성.
 
 ## 현재 상태
-- Latest commit: git 저장소 아님. 11 / 11 task passing, active 0개. 마지막으로 pass한 task는 F10 (`report.md`)
+- 저장소: https://github.com/DevNomad11/mars-rover (`main`), 배포: https://devnomad11.github.io/mars-rover/ (`gh-pages`, 수동). 11 / 11 task passing, active 0개. 마지막으로 pass한 task는 F10 (`report.md`)
 - Test status: 440/440 통과 (14 files, minor 정리 뒤 main session의 `npm test`). `bash init.sh out` 통과
 - Lint: lint 설정 없음. `npm run build`(`tsc && vite build`) exit 0
 - 실행 확인: http://localhost:5174 HTTP 200

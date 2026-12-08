@@ -86,3 +86,8 @@
 - 날짜: 2026-12-08, 사용자 승인("A로 해줘"). `unit_tester`, `e2e_tester` 대신 main session의 `npm test`와 Playwright 확인을 인정하고, 독립 검수는 `static_reviewer`만 한다. F07도 같은 방식으로 한다. verifier는 부르지 않는다. F10도 같은 방식으로 한다는 승인("F10도 A로 해줘")을 같은 날 따로 받았다.
 - 다른 방안: 두 agent를 실행하고 verifier를 다시 부르기 (약 20~40분과 토큰이 더 들어 택하지 않음)
 - 제한 및 단점: 테스트와 브라우저 확인이 구현한 쪽의 확인이다. F10은 static_reviewer의 FAIL 지적을 고친 뒤 재검수를 받지 않았다.
+
+## GitHub 공개와 Pages 배포
+- 날짜: 2026-12-08, 사용자 승인("추천대로 배포해줘"). 공개 저장소 `DevNomad11/mars-rover`에 올리고 `gh-pages` 브랜치의 빌드 결과를 GitHub Pages로 보여준다. 로컬 경로가 든 로그와 `.claude/skills/`는 `.gitignore`로 뺐다.
+- 다른 방안: GitHub Actions로 자동 배포 (탈락: 현재 로그인 토큰에 `workflow` 권한이 없다)
+- 제한 및 단점: `main`에 올려도 사이트는 자동으로 바뀌지 않는다. 다시 배포하는 명령은 `README.md`에 있다.
